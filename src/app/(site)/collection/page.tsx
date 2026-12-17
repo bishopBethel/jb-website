@@ -12,7 +12,9 @@ export async function generateMetadata() {
   return pageMetadata({ title: collection.title, description: collection.intro, path: "/collection", siteName: site.name });
 }
 
-const buy = "mx-auto max-lg:max-w-xs";
+const buy = "mx-auto max-w-xs";
+// Both photos take the ebook cover's 2:3 shape, so the cover fills its frame and the cards match.
+const cover = "aspect-[2/3]";
 
 // The store sells the Pocket Power box and the ebook: side by side from md, one under the other on phones.
 export default async function CollectionPage() {
@@ -41,6 +43,8 @@ export default async function CollectionPage() {
             sizes={sizes.half}
             eager
             hint={tileHint}
+            aspect={cover}
+            rounded
           />
           <div className="mt-2">
             {shop.open && box.purchasable ? (
@@ -57,14 +61,15 @@ export default async function CollectionPage() {
               product={{
                 slug: book.slug,
                 href: "/bookstore",
-                name: book.title,
+                name: bookstore.page.storeName || book.title,
                 descriptor: bookstore.page.format,
                 price: book.price && formatPrice(book.price),
                 picture: picture(book.cover),
               }}
               sizes={sizes.half}
               hint={tileHint}
-              fit="contain"
+              aspect={cover}
+              rounded
             />
             <div className="mt-2">
               {book.onSale ? (

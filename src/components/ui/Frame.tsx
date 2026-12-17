@@ -15,12 +15,10 @@ type Props = {
   quality?: 80 | 85;
   /** Tailwind aspect class. Pass "" when the parent sets the height. */
   aspect?: string;
-  /** "contain" shows the whole picture, on the frame's placeholder tone. */
-  fit?: "cover" | "contain";
   className?: string;
 };
 
-export function Frame({ picture, sizes, eager, priority, quality = 80, aspect = "aspect-portrait", fit = "cover", className }: Props) {
+export function Frame({ picture, sizes, eager, priority, quality = 80, aspect = "aspect-portrait", className }: Props) {
   const crop = cropLayout(picture.crop, picture.src.height / picture.src.width);
   return (
     <div className={cn("relative overflow-hidden bg-tile", crop.contained && "@container-[size]", aspect, className)}>
@@ -36,7 +34,7 @@ export function Frame({ picture, sizes, eager, priority, quality = 80, aspect = 
           unoptimized={picture.src.src.startsWith("/api/")}
           loading={eager || priority ? "eager" : "lazy"}
           fetchPriority={priority ? "high" : undefined}
-          className={fit === "contain" ? "object-contain" : "object-cover"}
+          className="object-cover"
           style={crop.image}
         />
       </div>
