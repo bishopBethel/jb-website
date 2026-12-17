@@ -19,6 +19,7 @@ import * as migration_20261212_090000_bookstore_email_delivery from './20261212_
 import * as migration_20261215_180000_hero_ebook_button from './20261215_180000_hero_ebook_button';
 import * as migration_20261215_190000_bookstore_feedback from './20261215_190000_bookstore_feedback';
 import * as migration_20261215_210000_store_open_copy from './20261215_210000_store_open_copy';
+import * as migration_20261217_120000_menu_and_ebook_label from './20261217_120000_menu_and_ebook_label';
 
 export const migrations = [
   {
@@ -125,5 +126,10 @@ export const migrations = [
     up: migration_20261215_210000_store_open_copy.up,
     down: migration_20261215_210000_store_open_copy.down,
     name: '20261215_210000_store_open_copy',
+  },
+  {
+    up: migration_20261217_120000_menu_and_ebook_label.up,
+    down: migration_20261217_120000_menu_and_ebook_label.down,
+    name: '20261217_120000_menu_and_ebook_label',
   },
 ];

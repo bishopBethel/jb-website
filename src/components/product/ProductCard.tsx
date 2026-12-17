@@ -5,7 +5,7 @@ import type { Picture } from "@/content/types";
 
 export type ProductCardData = {
   slug: string;
-  kind: "set" | "piece" | "fila";
+  kind?: "set" | "piece" | "fila";
   /** Where the card leads, when it is not the product's own page. */
   href?: string;
   name: string;
@@ -21,13 +21,14 @@ type Props = {
   eager?: boolean;
   /** A label centred over the photo on hover, with a soft shade, as on the style guide's tiles. */
   hint?: string;
+  fit?: "cover" | "contain";
 };
 
-export function ProductCard({ product, sizes, eager, hint }: Props) {
+export function ProductCard({ product, sizes, eager, hint, fit }: Props) {
   return (
     <article className="group relative h-full cursor-pointer bg-paper">
       <div className="relative">
-        <Frame picture={product.picture} sizes={sizes} eager={eager} />
+        <Frame picture={product.picture} sizes={sizes} eager={eager} fit={fit} />
         {hint && <HoverHint label={hint} centred />}
       </div>
       <div className="px-4 pb-6 pt-4 text-center">
